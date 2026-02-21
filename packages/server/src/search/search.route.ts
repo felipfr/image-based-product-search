@@ -6,7 +6,6 @@ import type { ImageAnalysis, Product, SearchConfig } from '../shared/types'
 import { analysisCache } from './analysis-cache.service'
 import { analyzeImage } from './image-analysis.service'
 import { resizeImage } from './image-resize.service'
-import { filterByPrice } from './price-filter.service'
 import { searchProducts } from './product-search.service'
 import { MongoProductRepository } from './product.repository'
 import { rankProducts } from './ranking.service'
@@ -257,7 +256,6 @@ const searchRoute: FastifyPluginAsync = async (fastify) => {
 }
 
 // Helpers
-
 interface MultipartPayload {
   imageBuffer: Buffer | null
   mimeType: string
@@ -313,7 +311,7 @@ function applyUserConstraints(
   const maxPrice = constraints?.['max-price']
   if (maxPrice) {
     const beforeCount = filtered.length
-    filtered = filterByPrice(filtered, maxPrice)
+    filtered = filtered.filter((p) => p.price <= maxPrice)
     log.info(
       { before: beforeCount, after: filtered.length, limit: maxPrice },
       'Filtered candidates by user extracted maxPrice',
