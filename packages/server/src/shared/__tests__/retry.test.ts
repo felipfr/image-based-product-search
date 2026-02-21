@@ -47,7 +47,7 @@ describe('withRetry Utility', () => {
 
   it('should use custom isRetryable function', async () => {
     const fn = vi.fn().mockRejectedValueOnce(new Error('custom error')).mockResolvedValueOnce('success')
-    const isRetryable = (err: any) => err.message === 'custom error'
+    const isRetryable = (err: unknown) => err instanceof Error && err.message === 'custom error'
     const promise = withRetry(fn, { isRetryable })
     await Promise.resolve()
     await vi.advanceTimersByTimeAsync(1000)
