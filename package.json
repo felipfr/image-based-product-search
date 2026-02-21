@@ -15,20 +15,27 @@
     "dev:server": "npm run dev -w packages/server",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "lint": "npm run lint -w packages/server && npm run lint -w packages/client",
+    "lint": "eslint .",
     "start": "npm run build -w packages/client && NODE_ENV=production npx tsx packages/server/src/index.ts",
     "test": "npx vitest run",
     "test:coverage": "npx vitest run --coverage",
     "test:watch": "npx vitest"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.1",
     "@vitest/coverage-v8": "^4.0.18",
+    "eslint": "^9.39.3",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "globals": "^17.3.0",
     "jsdom": "^28.1.0",
     "prettier": "^3.8.1",
     "prettier-plugin-organize-imports": "^4.3.0",
+    "typescript-eslint": "^8.56.0",
     "vitest": "^4.0.18"
   }
 }
